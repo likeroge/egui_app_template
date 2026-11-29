@@ -25,17 +25,19 @@ impl ExitButton {
 impl Widget for ExitButton {
     fn ui(self, ui: &mut Ui) -> Response {
         ui.horizontal(|ui| {
-            ui.output_mut(|o| {
-                o.cursor_icon = egui::CursorIcon::PointingHand;
-            });
-            let button = Button::new(RichText::new("Exit").color(Color32::RED))
+            // let button = Button::new(RichText::new("Exit").color(Color32::RED))
+            let button = Button::new(RichText::new("Exit"))
                 .min_size(Vec2::new(self.min_width, self.min_height))
                 .stroke(Stroke::new(2.0, Color32::RED))
                 .fill(Color32::TRANSPARENT);
 
-            if ui.add(button).clicked() {
+            if ui
+                .add(button)
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+                .clicked()
+            {
                 std::process::exit(0);
-            }
+            };
         })
         .response
     }

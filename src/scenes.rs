@@ -1,4 +1,5 @@
 use eframe::egui;
+pub mod about;
 pub mod home;
 
 #[derive(Debug, Default, PartialEq, PartialOrd)]
@@ -14,7 +15,7 @@ impl Scene {
             Scene::Home => {
                 home::render_home(ui);
             }
-            Scene::About => todo!(),
+            Scene::About => about::render_about(ui),
         }
     }
 }
