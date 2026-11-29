@@ -1,4 +1,4 @@
-use eframe::egui::{Button, Color32, Response, RichText, Stroke, Ui, Vec2, Widget};
+use eframe::egui::{self, Button, Color32, Response, RichText, Stroke, Ui, Vec2, Widget};
 
 pub struct ExitButton {
     min_width: f32,
@@ -7,7 +7,7 @@ pub struct ExitButton {
 
 impl ExitButton {
     pub fn new() -> Self {
-        // Значения по умолчанию как в твоем примере
+        // Значения по умолчанию
         Self {
             min_width: 52.0,
             min_height: 30.0,
@@ -25,6 +25,9 @@ impl ExitButton {
 impl Widget for ExitButton {
     fn ui(self, ui: &mut Ui) -> Response {
         ui.horizontal(|ui| {
+            ui.output_mut(|o| {
+                o.cursor_icon = egui::CursorIcon::PointingHand;
+            });
             let button = Button::new(RichText::new("Exit").color(Color32::RED))
                 .min_size(Vec2::new(self.min_width, self.min_height))
                 .stroke(Stroke::new(2.0, Color32::RED))
