@@ -1,8 +1,10 @@
-use eframe::egui::{self, Color32, CornerRadius, Margin, Stroke, Style, Vec2, Visuals};
+use eframe::egui::{
+    self, Color32, CornerRadius, FontDefinitions, Margin, Stroke, Style, Vec2, Visuals,
+};
 
 /// Глобальная тема (цвета, скругления и т.п.)
 pub fn apply(ctx: &egui::Context) {
-    // ctx.set_fonts(fonts()); // свои шрифты (по желанию)
+    ctx.set_fonts(fonts()); // свои шрифты (по желанию)
     ctx.set_global_style(style());
 }
 
@@ -18,11 +20,11 @@ fn style() -> Style {
     style.visuals = Visuals::dark();
     style.visuals.panel_fill = Color32::DARK_GRAY;
     style.visuals.window_fill = Color32::from_rgb(32, 34, 42);
-    // style.visuals.window_corner_radius = CornerRadius::same(10);
-    // style.visuals.menu_corner_radius = CornerRadius::same(8);
+    style.visuals.window_corner_radius = CornerRadius::same(10);
+    style.visuals.menu_corner_radius = CornerRadius::same(8);
 
     // Выделение текста и курсор выделения
-    style.visuals.selection.bg_fill = Color32::WHITE;
+    style.visuals.selection.bg_fill = Color32::GRAY;
     style.visuals.selection.stroke = Stroke::new(1.0, Color32::YELLOW);
 
     // --- Стиль виджетов по состояниям ---
@@ -38,5 +40,26 @@ fn style() -> Style {
     base.active.bg_fill = Color32::from_rgb(64, 120, 255);
     base.active.fg_stroke = Stroke::new(1.0, Color32::WHITE);
 
+    style.visuals.override_text_color = Some(Color32::YELLOW);
+
     style
+}
+
+fn fonts() -> FontDefinitions {
+    let mut fonts = FontDefinitions::default();
+
+    // fonts.font_data.insert(
+    //     "roboto".into(),
+    //     std::sync::Arc::new(egui::FontData::from_static(include_bytes!(
+    //         "../assets/Roboto-Regular.ttf"
+    //     ))),
+    // );
+    //
+    //     fonts
+    //         .families
+    //         .entry(FontFamily::Proportional)
+    //         .or_default()
+    //         .insert(0, "roboto".into());
+
+    fonts
 }
